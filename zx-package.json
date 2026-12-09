@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "ziran/place",
+  "description": "Roughly where the device is: its time zone's city.",
+  "entries": {"place": {"source": "place.ts", "kind": "library"}},
+  "dependencies": {},
+  "hosts": {
+    "service": "service.json",
+    "include": ["native.c"]
+  }
+}
