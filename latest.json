@@ -3,7 +3,7 @@
     "file": "bundle.tar",
     "sha256": "ae5de5101c054cc19f26f2461a1b8c910e769752396cdb69e65e9edc4f3a98bb"
   },
-  "commit": "fad6778f58f1eff62025684e4c57eac25a7c765a",
+  "commit": "7736cbeef640ce9751b7b5fc53151aff7f039842",
   "dependencies": {},
   "dirty": false,
   "entries": {
@@ -29,7 +29,7 @@
       },
       "file": "place.zx",
       "interface": "place.zx.d.ts",
-      "interface_sha256": "2e32905699f22a0475dc2c6e5bbfe7563c6a1dbd4a9ffee2de363550d5f8c67b",
+      "interface_sha256": "b9fcdf3413d4f4f292610b3d20ea999a37ba7ac4b5b13a8ea9336e0632b97bc5",
       "kind": "library",
       "sha256": "351973e79aa58d1edd327cf651f13e7af1e332e06620085bcd0b0c09a91e1701",
       "source": "place.ts"
@@ -45,8 +45,8 @@
   },
   "name": "ziran/place",
   "toolchain": {
-    "commit": "1a059284ec251edfa8d3bcfc162030fd0c67c3d0",
-    "compiler_sha256": "4f0f125970f2e1a364e2ab611c3a9ca18dc7bed4359a3b8c8d39aa0eb25c7edb",
+    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
+    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
