@@ -1,0 +1,53 @@
+{
+  "bundle": {
+    "file": "bundle.tar",
+    "sha256": "ae5de5101c054cc19f26f2461a1b8c910e769752396cdb69e65e9edc4f3a98bb"
+  },
+  "commit": "fad6778f58f1eff62025684e4c57eac25a7c765a",
+  "dependencies": {},
+  "dirty": false,
+  "entries": {
+    "place": {
+      "api": {
+        "entry": -1,
+        "functions": 2,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "zonePlace",
+                "type": "() => { \"longitude\": number; \"latitude\": number; \"zone\": string; } | void"
+              }
+            ],
+            "id": "place.ts"
+          }
+        ],
+        "services": [
+          "place"
+        ],
+        "view": -1
+      },
+      "file": "place.zx",
+      "interface": "place.zx.d.ts",
+      "interface_sha256": "2e32905699f22a0475dc2c6e5bbfe7563c6a1dbd4a9ffee2de363550d5f8c67b",
+      "kind": "library",
+      "sha256": "351973e79aa58d1edd327cf651f13e7af1e332e06620085bcd0b0c09a91e1701",
+      "source": "place.ts"
+    }
+  },
+  "format": 1,
+  "hosts": {
+    "files": {
+      "native.c": "53602c710037a3a12a8d0b05e342aaff6db12309a558ae15f94c9c4bb2a294fb",
+      "service.json": "b27dd4d3ab22312dc6884d366295edfa5d4f224379fabde924c0e385270f8ee6"
+    },
+    "service": "service.json"
+  },
+  "name": "ziran/place",
+  "toolchain": {
+    "commit": "1a059284ec251edfa8d3bcfc162030fd0c67c3d0",
+    "compiler_sha256": "4f0f125970f2e1a364e2ab611c3a9ca18dc7bed4359a3b8c8d39aa0eb25c7edb",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
