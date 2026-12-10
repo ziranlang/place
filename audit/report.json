@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "module": "place",
+  "audit_kind": "source-review",
+  "reviewer": "Codex-assisted internal review",
+  "reviewed_at": "2026-12-10",
+  "source_commit": "36c3dc5c20ac7075e8ea77ae60b1c365e21348e5",
+  "source_files": {
+    "client.c": "9ed55bb5f6bf85b4fcc42db11d060e6e903b19593562c58d4fc84e2a94a5ba68",
+    "native.c": "53602c710037a3a12a8d0b05e342aaff6db12309a558ae15f94c9c4bb2a294fb",
+    "native.json": "c5475ccf463316bd2c6ad9982b88db2cf454e1c46676f8349d3ac77d0d7ca1b7",
+    "place.ts": "b0e776622e4e75551c135dd16169c315893e26c20aced825c653df28a6626862",
+    "service.json": "b27dd4d3ab22312dc6884d366295edfa5d4f224379fabde924c0e385270f8ee6",
+    "zx-package.json": "6f7640167dd57e9ab65cf56b4d719f312a48fc0da51e9f9ac25f97b7a2c4e020"
+  },
+  "status": "reviewed-with-findings",
+  "findings": [
+    {
+      "id": "PLACE-1",
+      "severity": "low",
+      "status": "open",
+      "title": "Coordinate accuracy depends on the host zone and table",
+      "files": [
+        "client.c",
+        "native.c"
+      ],
+      "evidence": "The client checks scalar types, and the Linux provider derives the values from a host-controlled zone configuration and its zone-table entries.",
+      "recommendation": "Use the result as approximate location data from the configured device environment."
+    }
+  ],
+  "limitations": [
+    "Results represent the principal city recorded in the selected time-zone table. Verification uses controlled environment settings and example provider replies."
+  ],
+  "quantum": {
+    "classification": "not-applicable",
+    "algorithms": [],
+    "notes": "This scope handles application data and provider calls."
+  },
+  "references": [
+    {
+      "title": "Reviewed native service",
+      "url": "https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/native.c",
+      "accessed_at": "2026-12-10"
+    },
+    {
+      "title": "Reviewed typed client",
+      "url": "https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/client.c",
+      "accessed_at": "2026-12-10"
+    }
+  ],
+  "scope": "The typed client sends the fixed zone request and returns the zone and numeric coordinates. The Linux provider derives the zone from TZ or the localtime link, reads the system zone table and converts its coordinates to degrees.",
+  "verification": "Local checks covered five Linux time-zone settings, Lua, eight Chromium request and reply cases, and Android ARM builds linking the provider and client."
+}
