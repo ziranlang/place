@@ -1,6 +1,11 @@
-#include "services.h"
 #include "zx/json.h"
 #include "zx/runtime.h"
+
+#ifdef __EMSCRIPTEN__
+#include "platform/web/service.h"
+#else
+#include "services.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,11 +13,36 @@
 #include <unistd.h>
 
 /*
- * Roughly where the device is: its time zone (TZ, otherwise the target of
- * /etc/localtime) and that zone's principal city from the system zone table,
- * zone1970.tab, to whole arc minutes or seconds as the table gives them.
+ * The device time zone and its principal city from the IANA zone tables, to
+ * whole arc minutes or seconds as the table gives them.
  */
 
+#ifdef __EMSCRIPTEN__
+static const char *const TABLES[] = {"/ziran/place/zone1970.tab",
+                                     "/ziran/place/zone.tab"};
+extern int zx_place_web_zone(char *out, size_t size);
+
+static int zone_name(char *out, size_t size) {
+  return zx_place_web_zone(out, size);
+}
+
+static int zone_link(const char *zone, char target[256]) {
+  FILE *file = fopen("/ziran/place/backward", "r");
+  if (!file) {
+    return 0;
+  }
+  char line[512], alias[256];
+  int found = 0;
+  while (fgets(line, sizeof line, file)) {
+    if (sscanf(line, "Link %255s %255s", target, alias) == 2 && !strcmp(zone, alias)) {
+      found = 1;
+      break;
+    }
+  }
+  fclose(file);
+  return found;
+}
+#else
 static const char *const TABLES[] = {"/usr/share/zoneinfo/zone1970.tab",
                                      "/usr/share/zoneinfo/zone.tab"};
 
@@ -39,6 +69,7 @@ static int zone_name(char *out, size_t size) {
   snprintf(out, size, "%s", at + 9);
   return 1;
 }
+#endif
 
 /* "+DDMM", "+DDMMSS", "-DDDMM" or "-DDDMMSS" as degrees. */
 static int degrees(const char *text, size_t length, int digits, double *out) {
@@ -105,7 +136,18 @@ static ZxValue call(ZxRuntime *runtime, void *state, ZxValue input) {
   (void)input;
   char zone[256];
   double latitude, longitude;
-  if (!zone_name(zone, sizeof zone) || !zone_place(zone, &latitude, &longitude)) {
+  if (!zone_name(zone, sizeof zone)) {
+    return zx_utf8(runtime, "{\"missing\":true}");
+  }
+  int found = zone_place(zone, &latitude, &longitude);
+#ifdef __EMSCRIPTEN__
+  if (!found) {
+    // Browsers may report an IANA link, for example Asia/Katmandu.
+    char target[256];
+    found = zone_link(zone, target) && zone_place(target, &latitude, &longitude);
+  }
+#endif
+  if (!found) {
     return zx_utf8(runtime, "{\"missing\":true}");
   }
   ZxValue keys[] = {zx_utf8(runtime, "zone"), zx_utf8(runtime, "latitude"),
@@ -115,7 +157,22 @@ static ZxValue call(ZxRuntime *runtime, void *state, ZxValue input) {
   return zx_json_stringify(runtime, zx_object(runtime, keys, values, 3));
 }
 
+#ifdef __EMSCRIPTEN__
+static ptrdiff_t call_web(void *state, ptrdiff_t length, const uint16_t **response) {
+  if (length < 0) {
+    return -1;
+  }
+  ZxValue reply = call(state, NULL, zx_void());
+  *response = reply.heap->text;
+  return reply.heap->length;
+}
+#endif
+
 void zx_place_prepare(ZxRuntime *runtime, void *platform) {
   (void)platform;
+#ifdef __EMSCRIPTEN__
+  zx_web_register_service("place", call_web, NULL, runtime);
+#else
   zx_register_service(runtime, "place", call, NULL, NULL);
+#endif
 }
