@@ -1,5 +1,5 @@
 import { parseJson } from "ziran";
-import { service } from "ziran/host";
+import { service } from "ziran";
 
 /*
  * Roughly where the device is: its time zone and that zone's principal
