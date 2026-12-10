@@ -4,13 +4,14 @@
   "audit_kind": "source-review",
   "reviewer": "Codex-assisted internal review",
   "reviewed_at": "2026-12-10",
-  "source_commit": "36c3dc5c20ac7075e8ea77ae60b1c365e21348e5",
+  "source_commit": "a5f30134ee9de954b908c84e77389938946a5ab0",
   "source_files": {
     "client.c": "9ed55bb5f6bf85b4fcc42db11d060e6e903b19593562c58d4fc84e2a94a5ba68",
-    "native.c": "53602c710037a3a12a8d0b05e342aaff6db12309a558ae15f94c9c4bb2a294fb",
-    "native.json": "c5475ccf463316bd2c6ad9982b88db2cf454e1c46676f8349d3ac77d0d7ca1b7",
+    "native.c": "e6f73406c2d5ac65fa8d30f6a92144411f1cba352be0005b06742fc029cab2c0",
+    "native.json": "c4b33ef64ab1ea1b181bb669ba1fbdfae41b5aef2dba70e6faaf804c96795c1b",
     "place.ts": "b0e776622e4e75551c135dd16169c315893e26c20aced825c653df28a6626862",
-    "service.json": "b27dd4d3ab22312dc6884d366295edfa5d4f224379fabde924c0e385270f8ee6",
+    "service.json": "143942ac7010495ef9730234f94df05a591b70afb9ef4391700850eb0eae72f0",
+    "web.js": "529be7b858e8eaa92cfd96ddc803f2c40a7c86246d782c8ad9d1bf28838f4a17",
     "zx-package.json": "6f7640167dd57e9ab65cf56b4d719f312a48fc0da51e9f9ac25f97b7a2c4e020"
   },
   "status": "reviewed-with-findings",
@@ -22,14 +23,15 @@
       "title": "Coordinate accuracy depends on the host zone and table",
       "files": [
         "client.c",
-        "native.c"
+        "native.c",
+        "web.js"
       ],
-      "evidence": "The client checks scalar types, and the Linux provider derives the values from a host-controlled zone configuration and its zone-table entries.",
+      "evidence": "The client checks scalar types. The providers use the configured zone and its zone-table entry. A device can be physically far from the recorded city.",
       "recommendation": "Use the result as approximate location data from the configured device environment."
     }
   ],
   "limitations": [
-    "Results represent the principal city recorded in the selected time-zone table. Verification uses controlled environment settings and example provider replies."
+    "Coordinates identify a city in the selected time-zone table. The browser verification used controlled Chromium settings. The current check covers Linux and Chromium."
   ],
   "quantum": {
     "classification": "not-applicable",
@@ -39,15 +41,25 @@
   "references": [
     {
       "title": "Reviewed native service",
-      "url": "https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/native.c",
+      "url": "https://git.waozi.xyz/ziran/place/src/commit/a5f30134ee9de954b908c84e77389938946a5ab0/native.c",
       "accessed_at": "2026-12-10"
     },
     {
       "title": "Reviewed typed client",
-      "url": "https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/client.c",
+      "url": "https://git.waozi.xyz/ziran/place/src/commit/a5f30134ee9de954b908c84e77389938946a5ab0/client.c",
+      "accessed_at": "2026-12-10"
+    },
+    {
+      "title": "Reviewed browser adapter",
+      "url": "https://git.waozi.xyz/ziran/place/src/commit/a5f30134ee9de954b908c84e77389938946a5ab0/web.js",
+      "accessed_at": "2026-12-10"
+    },
+    {
+      "title": "IANA time-zone database",
+      "url": "https://www.iana.org/time-zones",
       "accessed_at": "2026-12-10"
     }
   ],
-  "scope": "The typed client sends the fixed zone request and returns the zone and numeric coordinates. The Linux provider derives the zone from TZ or the localtime link, reads the system zone table and converts its coordinates to degrees.",
-  "verification": "Local checks covered five Linux time-zone settings, Lua, eight Chromium request and reply cases, and Android ARM builds linking the provider and client."
+  "scope": "The typed client returns the configured zone and coordinates. Linux reads its configured zone and system tables. Chromium uses Intl and bundled IANA tables. The C parser is shared. Browser aliases use the bundled backward table.",
+  "verification": "The current Linux provider returned Asunción. Chromium matched five configured zones, including Kathmandu and Kolkata aliases, and returned no city for UTC."
 }

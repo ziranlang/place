@@ -1,13 +1,16 @@
 # Place source review
 
-Internal source review dated 2026-12-10 at `36c3dc5`.
+Internal source review dated 2026-12-10 at `a5f3013`.
 
 The typed client sends the fixed zone request and returns the zone and numeric
-coordinates. The Linux provider derives the zone from TZ or the localtime link,
-reads the system zone table and converts its coordinates to degrees.
+coordinates. Linux reads the configured zone and system tables. The browser
+gets the zone from `Intl.DateTimeFormat` and uses bundled IANA tables. Both
+providers use the same C parser. The browser also resolves IANA aliases using
+the bundled `backward` table.
 
-Local checks covered five Linux time-zone settings, Lua, eight Chromium request and
-reply cases, and Android ARM builds linking the provider and client.
+The current providers returned Asunción on Linux and matched five configured
+zones in Chromium, including the Kathmandu and Kolkata aliases. Chromium
+returned no city for UTC.
 
 ## Open findings
 
@@ -15,15 +18,17 @@ reply cases, and Android ARM builds linking the provider and client.
 
 Low severity. `client.c`, `native.c`.
 
-The client checks scalar types, and the Linux provider derives the values from a
-host-controlled zone configuration and its zone-table entries.
+The client checks scalar types. The providers use the configured zone and its
+zone-table entry. A device can be physically far from that recorded city.
 
 Use the result as approximate location data from the configured device environment.
 
 ## Scope limits
 
-Results represent the principal city recorded in the selected time-zone table.
-Verification uses controlled environment settings and example provider replies.
+The result represents a city in the selected time-zone table. The browser
+verification used controlled Chromium settings. The current check covers
+Linux and Chromium.
 
-[Native service source](https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/native.c)
-[Typed client source](https://git.waozi.xyz/ziran/place/src/commit/36c3dc5c20ac7075e8ea77ae60b1c365e21348e5/client.c)
+[Native service source](https://git.waozi.xyz/ziran/place/src/commit/a5f30134ee9de954b908c84e77389938946a5ab0/native.c)
+[Browser adapter](https://git.waozi.xyz/ziran/place/src/commit/a5f30134ee9de954b908c84e77389938946a5ab0/web.js)
+[IANA time-zone database](https://www.iana.org/time-zones)
