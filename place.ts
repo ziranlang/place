@@ -1,4 +1,5 @@
-import { native, service } from "ziran";
+import { service } from "ziran";
+import { zx_place_zone_place } from "./client.c";
 
 /*
  * Roughly where the device is: its time zone and that zone's principal
@@ -14,9 +15,9 @@ export interface Place {
 }
 
 const host = service("place");
-const readZonePlace: (
+const readZonePlace = zx_place_zone_place as (
   transport: (request: string) => string | undefined
-) => Place | undefined = native("place.zonePlace");
+) => Place | undefined;
 
 /** The time zone's city, or undefined when the zone or table is unknown. */
 export function zonePlace(): Place | undefined {

@@ -1,5 +1,10 @@
 {
   "prepare": "zx_place_prepare",
-  "native": {"sources": ["native.c"], "packages": []},
-  "web": {"sources": ["native.c"], "adapter": "web.js", "register": "zx_place_prepare"}
+  "native": {
+    "sources": [
+      "native.c"
+    ],
+    "packages": []
+  },
+  "web": "web.ts"
 }
