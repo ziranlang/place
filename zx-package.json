@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/place",
+  "license": "BSD-3-Clause",
   "description": "Roughly where the device is: its time zone's city.",
   "entries": {
     "place": {
@@ -16,6 +17,7 @@
     ]
   },
   "assets": [
+    "LICENSE",
     "tzdb/LICENSE",
     "audit/README.md",
     "audit/report.json"
