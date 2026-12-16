@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "imageFormat": "ZX04",
   "name": "ziran/place",
   "license": "BSD-3-Clause",
   "description": "Roughly where the device is: its time zone's city.",
