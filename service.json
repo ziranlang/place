@@ -6,5 +6,10 @@
     ],
     "packages": []
   },
+  "android": {
+    "sources": [
+      "native.c"
+    ]
+  },
   "web": "web.ts"
 }

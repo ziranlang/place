@@ -12,8 +12,10 @@ const place = zonePlace(); // { zone: "Europe/Berlin", latitude: 52.5, longitude
 ```
 
 On Linux the service uses `TZ` or the target of `/etc/localtime` and reads the
-system zone tables. On the web the host supplies `Intl.DateTimeFormat` and the
-portable image contains the IANA lookup data. The same C parser runs from `.zx`
+system zone tables. On Android it uses `TZ` or the `persist.sys.timezone`
+property and, like the web, the IANA lookup data in the portable image. On the
+web the host supplies `Intl.DateTimeFormat` and the portable image contains the
+IANA lookup data. The same C parser runs from `.zx`
 on both runners and returns the coordinates listed for that zone. The browser tables come from the public-domain IANA tzdata
 2026f release. [IANA Time Zone Database](https://www.iana.org/time-zones)
 
