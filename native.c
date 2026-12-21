@@ -1,4 +1,4 @@
-#include "zx/json.h"
+#include "../json/host.h"
 #include "zx/runtime.h"
 
 #include "services.h"
@@ -87,6 +87,16 @@ static ZxValue read_table(ZxRuntime *runtime, const char *path) {
 }
 #endif
 
+/* Replies are raw JSON data. A value with no RFC 8259 form is a defect in
+ * this provider: fail with its name instead of dropping it. */
+static ZxValue place_wire(ZxRuntime *r, ZxValue data) {
+  ZiranJsonHostResult written = ziran_json_host_write(r, data);
+  if (written.error) {
+    zx_error("place JSON data: %s", written.error);
+  }
+  return written.value;
+}
+
 static ZxValue call(ZxRuntime *runtime, void *state, ZxValue input) {
   (void)state;
   (void)input;
@@ -98,15 +108,14 @@ static ZxValue call(ZxRuntime *runtime, void *state, ZxValue input) {
   /* Android keeps no zone tables in the filesystem; use the bundled ones. */
   ZxValue bundled_keys[] = {zx_utf8(runtime, "zone"), zx_utf8(runtime, "tables")};
   ZxValue bundled_values[] = {zx_utf8(runtime, zone), zx_utf8(runtime, "bundled")};
-  return zx_json_stringify(runtime,
-                           zx_object(runtime, bundled_keys, bundled_values, 2));
+  return place_wire(runtime, zx_object(runtime, bundled_keys, bundled_values, 2));
 #else
   ZxValue keys[] = {zx_utf8(runtime, "zone"), zx_utf8(runtime, "tables"),
                     zx_utf8(runtime, "zone1970"), zx_utf8(runtime, "zoneTab")};
   ZxValue values[] = {zx_utf8(runtime, zone), zx_utf8(runtime, "system"),
                       read_table(runtime, "/usr/share/zoneinfo/zone1970.tab"),
                       read_table(runtime, "/usr/share/zoneinfo/zone.tab")};
-  return zx_json_stringify(runtime, zx_object(runtime, keys, values, 4));
+  return place_wire(runtime, zx_object(runtime, keys, values, 4));
 #endif
 }
 
